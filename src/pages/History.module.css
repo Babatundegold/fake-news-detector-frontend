@@ -1,0 +1,228 @@
+.page { animation: fadeUp 0.35s ease; }
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-family: var(--font-head);
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 3px;
+}
+
+.filterBtn {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+  transition: all 0.12s;
+  letter-spacing: 0.03em;
+}
+
+.filterBtn:hover { color: var(--text); }
+
+.filterBtn.active {
+  background: var(--bg4);
+  color: var(--text);
+}
+
+.filterBtn.active.real { color: var(--real); }
+.filterBtn.active.fake { color: var(--fake); }
+
+.refreshBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r2);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s;
+}
+
+.refreshBtn:hover { color: var(--text); border-color: var(--border2); }
+
+/* List */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  transition: all 0.15s;
+  animation: fadeUp 0.3s ease both;
+  cursor: pointer;
+}
+
+.item:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+  transform: translateX(2px);
+}
+
+.itemIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.realIcon { background: var(--real-bg); color: var(--real); }
+.fakeIcon { background: var(--fake-bg); color: var(--fake); }
+
+.itemBody { flex: 1; min-width: 0; }
+
+.itemTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 5px;
+}
+
+.itemMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+
+.realBadge { background: var(--real-bg); color: var(--real); }
+.fakeBadge { background: var(--fake-bg); color: var(--fake); }
+
+.metaText {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.metaDate {
+  font-size: 12px;
+  color: var(--muted2);
+  margin-left: auto;
+}
+
+.arrow {
+  color: var(--muted2);
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+
+.item:hover .arrow {
+  transform: translateX(3px);
+  color: var(--muted);
+}
+
+/* Loading skeleton */
+.loading { display: flex; flex-direction: column; gap: 6px; }
+
+.skeleton {
+  height: 68px;
+  border-radius: var(--r);
+  background: linear-gradient(90deg, var(--bg2) 25%, var(--bg3) 50%, var(--bg2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* Empty */
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--muted);
+}
+
+.emptyIcon {
+  margin: 0 auto 16px;
+  opacity: 0.4;
+}
+
+.emptyLink {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.pageBtn {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: var(--r2);
+  transition: all 0.12s;
+}
+
+.pageBtn:hover:not(:disabled) {
+  border-color: var(--border2);
+}
+
+.pageBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pageInfo {
+  font-size: 13px;
+  color: var(--muted);
+}
